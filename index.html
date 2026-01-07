@@ -89,6 +89,7 @@
 <br>
 
 <select id="algo">
+
   <option value="bubble">Bubble Sort</option>
   <option value="selection">Selection Sort</option>
   <option value="insertion">Insertion Sort</option>
@@ -107,11 +108,18 @@
 let delay = ms => new Promise(res => setTimeout(res, ms));
 
 function getArray() {
-  return document.getElementById("arrayInput").value
-    .split(/[, ]+/)
-    .map(Number)
-    .filter(n => !isNaN(n));
+  const input = document.getElementById("arrayInput").value.trim();
+
+  const validPattern = /^-?\d+([,\s]+-?\d+)*$/;
+
+  if (!validPattern.test(input)) {
+    alert("Invalid input!\nPlease enter numbers only.\nExample: 6, 7, 2, 1, 89, 56");
+    return [];
+  }
+
+  return input.split(/[, ]+/).map(Number);
 }
+
 
 function displayArray(arr) {
   const container = document.getElementById("arrayContainer");
